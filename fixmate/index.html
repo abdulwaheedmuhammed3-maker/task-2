@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>FixMate — Computer Troubleshooting</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#26364e;--text:#eef4ff;--muted:#9aabc3;--accent:#79e0bd;--accent2:#b7f4df;--warn:#f5c56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3550 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.brand{font-weight:800;letter-spacing:.3px;font-size:20px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--accent2);border:1px solid #356c61;border-radius:99px;padding:6px 10px}
+.hero{margin-bottom:25px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,50px);line-height:1.08;letter-spacing:-1.7px;margin:10px 0}.hero p{color:var(--muted);max-width:600px;margin:0}
+.card{background:linear-gradient(145deg,#142239,#101a2a);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0003}.stephead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.stephead h2{font-size:20px;margin:0}.stepcount{font-size:12px;color:var(--muted)}.progress{height:5px;background:#25354b;border-radius:9px;margin-bottom:22px;overflow:hidden}.bar{height:100%;width:25%;background:var(--accent);transition:width .2s}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{border:1px solid var(--line);border-radius:14px;padding:16px;background:#15243a;color:var(--text);text-align:left;cursor:pointer;transition:.15s;font:inherit}.option:hover,.option:focus{border-color:var(--accent);transform:translateY(-1px);outline:none}.option strong{display:block;font-size:15px}.option small{color:var(--muted);display:block;margin-top:4px}
+.question{font-size:21px;font-weight:750;margin:0 0 8px}.hint{color:var(--muted);margin:0 0 18px;font-size:14px}
+.result{border:1px solid #356c61;background:#102b2a;border-radius:15px;padding:18px;margin:16px 0}.result h3{margin:0 0 8px;color:var(--accent2)}.result ol{padding-left:20px;margin:8px 0}.result li{margin:7px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{border:0;border-radius:11px;padding:11px 16px;font:700 14px inherit;cursor:pointer}.primary{background:var(--accent);color:#092019}.secondary{background:#22334b;color:var(--text);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:12px;margin-top:17px}.hidden{display:none}.footer{color:#7588a4;font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.card{padding:18px}.top{margin-bottom:28px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">Fix<span>Mate</span></div><div class="tag">IT ESSENTIALS · QUICK GUIDE</div></header>
+<section class="hero"><div class="eyebrow">Practical troubleshooting</div><h1>Let's get your computer working.</h1><p>Choose what is going wrong. FixMate will guide you through a few safe checks and suggest what to try next.</p></section>
+<section class="card" aria-live="polite">
+<div class="stephead"><h2 id="sectionTitle">What problem are you having?</h2><span class="stepcount" id="stepCount">Step 1 of 3</span></div>
+<div class="progress"><div class="bar" id="progress"></div></div>
+<div id="stage1">
+<p class="hint">Select the issue that best describes what you see.</p>
+<div class="options">
+<button class="option" data-issue="power"><strong>Computer won't turn on</strong><small>No lights, sound or display</small></button>
+<button class="option" data-issue="slow"><strong>Computer is very slow</strong><small>Apps take long to open</small></button>
+<button class="option" data-issue="internet"><strong>No internet connection</strong><small>Wi-Fi connected poorly or not at all</small></button>
+<button class="option" data-issue="display"><strong>Blank or blue screen</strong><small>Screen stays blank or shows an error</small></button>
+</div>
+</div>
+<div id="stage2" class="hidden"><p class="question" id="question"></p><p class="hint" id="hint"></p><div class="options" id="answers"></div><div class="actions"><button class="btn secondary" id="back">← Back</button></div></div>
+<div id="stage3" class="hidden"><p class="question" id="resultTitle">Try these checks</p><p class="hint" id="resultIntro"></p><div class="result"><h3>Recommended next steps</h3><ol id="steps"></ol></div><p class="hint">After trying these steps, did the problem go away?</p><div class="actions"><button class="btn primary" id="solved">Yes, it's working</button><button class="btn secondary" id="notSolved">No, still having trouble</button><button class="btn secondary" id="restart">Start again</button></div><p class="note" id="feedback"></p></div>
+</section>
+<p class="footer">FixMate is a learning prototype. It does not replace a qualified technician.</p>
+</main>
+<script>
+const flows={
+power:{q:"When you press the power button, what happens?",hint:"Choose the closest match.",a:[
+["No lights or fan sound","none"],["Lights or fan come on, but screen stays black","black"],["It starts, then switches off","off"]]},
+slow:{q:"When does the computer become slow?",hint:"This helps narrow down the cause.",a:[
+["As soon as I turn it on","startup"],["Only when I open many apps","many"],["It became slow suddenly","sudden"]]},
+internet:{q:"Which best describes the connection?",hint:"Check the Wi-Fi icon if you are unsure.",a:[
+["Wi-Fi is off or cannot find a network","wifi"],["It connects, but websites do not load","connected"],["Other devices work, but this computer doesn't","device"]]},
+display:{q:"What do you see when you turn it on?",hint:"Do not repeatedly force the computer to restart.",a:[
+["The screen is completely black","black"],["A blue screen with an error message","blue"],["The logo appears, then it gets stuck","stuck"]]}
+};
+const advice={
+power:{none:["Check that the wall socket works with another device.","Make sure the charger or power cable is firmly connected at both ends.","If it is a laptop, check for a charging light and leave it charging for a short while.","If there is still no response, stop and have the charger, battery or power supply checked."],black:["Increase screen brightness and check that the monitor is powered on.","For a desktop, check that the display cable is firmly connected to the computer and monitor.","Disconnect unnecessary USB devices and try starting again once.","If the screen remains black, get the display or memory checked by a technician."],off:["Disconnect external USB devices and try starting once more.","Check that air vents are not blocked and the computer is not unusually hot.","If it repeatedly switches off, stop trying and have the power or cooling system inspected."]},
+slow:{startup:["Restart the computer and allow it to finish loading.","Open Task Manager and check which apps are using high CPU, memory or disk.","Disable only startup apps you recognise and do not need immediately.","Check available storage space and run a trusted security scan."],many:["Close apps and browser tabs you are not using.","Restart the computer to clear stuck processes.","Check Task Manager for an app using unusually high memory or CPU.","If this happens with one app only, update or reinstall that app."],sudden:["Restart and note whether the slowdown continues.","Check free storage space and install pending system updates from official settings.","Run a security scan using your installed trusted security software.","If the computer is overheating or making unusual noises, get it checked."]},
+internet:{wifi:["Make sure Wi-Fi is switched on and airplane mode is off.","Move closer to the router and reconnect to the correct network.","Restart the router only if you have permission to do so.","If the network is still missing, ask the network administrator to check the router."],connected:["Try opening another website to rule out one website being down.","Disconnect and reconnect to the Wi-Fi network.","Restart the router if you control it, then restart the computer.","If other devices also fail, contact your internet provider."],device:["Forget the Wi-Fi network and reconnect using the correct password.","Restart the computer and check that Wi-Fi is enabled.","Run the built-in network troubleshooter.","If only this computer fails, ask IT support to check its network adapter and drivers."]},
+display:{black:["Check monitor power, brightness and display cable connections.","For a laptop, try connecting an external monitor if one is available.","Disconnect unnecessary accessories and restart once.","If there is still no display, arrange a hardware check."],blue:["Write down or photograph the stop code shown on the screen.","If it restarts successfully, back up important files before further troubleshooting.","Install updates and drivers only from Windows Update or the computer manufacturer's official site.","If the blue screen repeats, seek technical support and share the stop code."],stuck:["Wait a few minutes in case an update is still completing.","Disconnect unnecessary USB devices and restart once.","If it remains stuck, use the manufacturer's or operating system's official recovery guidance.","Avoid resetting the computer until important files are backed up."]}}
+};
+let selected="",choice="";
+const $=id=>document.getElementById(id);
+function show(stage){["stage1","stage2","stage3"].forEach((id,i)=>$(id).classList.toggle("hidden",i!==stage-1));$("progress").style.width=stage*33.333+"%";$("stepCount").textContent="Step "+stage+" of 3";$("sectionTitle").textContent=stage===1?"What problem are you having?":stage===2?"Let's narrow it down":"Your troubleshooting plan";}
+document.querySelectorAll("[data-issue]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.issue;const f=flows[selected];$("question").textContent=f.q;$("hint").textContent=f.hint;$("answers").innerHTML="";f.a.forEach(([label,key])=>{const x=document.createElement("button");x.className="option";x.innerHTML="<strong>"+label+"</strong><small>Select this answer</small>";x.addEventListener("click",()=>{choice=key;renderResult()});$("answers").appendChild(x)});show(2)}));
+$("back").addEventListener("click",()=>show(1));
+function renderResult(){const list=advice[selected][choice];$("resultTitle").textContent="Here is what to try";$("resultIntro").textContent="Start with the first check. Move to the next one only if the problem continues.";$("steps").innerHTML="";list.forEach(s=>{const li=document.createElement("li");li.textContent=s;$("steps").appendChild(li)});$("feedback").textContent="";show(3)}
+$("solved").addEventListener("click",()=>{$("feedback").textContent="Great. The issue appears to be resolved. Remember what fixed it in case it happens again.";$("solved").disabled=true;$("notSolved").disabled=true});
+$("notSolved").addEventListener("click",()=>{$("feedback").textContent="The basic checks did not solve it. Stop before opening the computer or changing advanced settings. Ask a technician or your school's IT support and show them the steps you tried.";$("solved").disabled=true;$("notSolved").disabled=true});
+$("restart").addEventListener("click",()=>{$("solved").disabled=false;$("notSolved").disabled=false;selected="";choice="";show(1)});
+</script></body></html>

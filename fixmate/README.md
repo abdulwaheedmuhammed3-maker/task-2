@@ -1,27 +1,26 @@
-# FixMate — Computer Troubleshooting Assistant
+# SalesBook — Simple Sales Records
 
 ## User and problem
-**User:** University students, IT Essentials learners and computer beginners.
+**User:** Small shop owners, student entrepreneurs and anyone who sells products or services.
 
-**Problem:** When a computer stops working, beginners often do not know which safe checks to try first.
+**Problem:** Sales can be forgotten or written in scattered notebooks, making it difficult to know how much has been sold or review past transactions.
 
-## What the prototype does
-FixMate lets a user select one of four common issues, answer one follow-up question, and receive a short list of relevant troubleshooting checks. The user can then report whether the issue was resolved.
+## What this prototype does
+SalesBook lets a user record an item, optional customer name, quantity, unit price and sale date. It calculates the total automatically, saves the entry in the browser, updates the sales summary and displays the sales history. Users can search records, delete an entry and export records as CSV.
 
 ## Run it
-Open `index.html` in any modern browser. It is a standalone page and does not need a server, account, API key or database.
+Open `index.html` in a modern browser. No installation, account, API key or server is required.
 
 ## Three checks
-1. **Power issue path:** Select “Computer won't turn on” → “No lights or fan sound”. The app should show checks for the wall socket, power cable and charging response.
-2. **Slow computer path:** Select “Computer is very slow” → “Only when I open many apps”. The app should recommend closing unused apps, restarting and checking Task Manager.
-3. **Internet path:** Select “No internet connection” → “It connects, but websites do not load”. The app should recommend testing another website, reconnecting Wi-Fi and checking the router/provider.
+1. **Add and calculate:** Record 2 items at ₦1,500 each. The history should show quantity 2 and total ₦3,000. Total sales should increase by ₦3,000.
+2. **Save and retrieve:** Add a sale, refresh the browser, and confirm the record and summary are still present.
+3. **Search and export:** Add two different items, search for one item name, and confirm only matching records appear. Click Export CSV and confirm a `sales-records.csv` file downloads with the saved entries.
 
 ## Limitations
-- The advice is rule-based; there is no AI diagnosis or automatic hardware detection.
-- It covers only four common problem categories.
-- It cannot inspect the device, test a network or confirm that a repair worked.
-- The user must decide whether a suggested step is safe for their device.
-- It does not store user reports or troubleshooting history.
+- Records are stored in local browser storage on one device; they do not sync across devices or users.
+- Clearing browser data can erase the records. Export CSV regularly to keep a separate copy.
+- There is no login, staff access control, inventory tracking, expenses, profit calculation, tax handling or online database.
+- This is a prototype for keeping simple sales records, not a complete accounting system.
 
-## Safety
-The prototype avoids instructions to open power supplies, remove batteries or change advanced system settings. Users are directed to a technician when basic checks do not solve the issue.
+## Main interaction
+Record a sale → automatically calculate the amount → save it → update the summary and history.
